@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>অনুষ্ঠান Onusthaan</title>
+<meta name="description" content="নিজের বিয়ের হল 3D-তে সাজান: ভেন্যু, মণ্ডপ, ফুল, আলো, মেনু। কী পাচ্ছেন আর কত খরচ, সঙ্গে সঙ্গে দেখুন।">
+<meta name="theme-color" content="#1a0c12">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Galada&family=Hind+Siliguri:wght@400;500;600;700&family=Marcellus&family=Noto+Serif+Bengali:wght@600;800&display=swap">
+  <script type="module" crossorigin src="./assets/site.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index.css">
+</head>
+<body>
+<header class="nav" id="nav">
+  <a class="logo" href="#top">অনুষ্ঠান</a>
+  <nav aria-label="প্রধান"><a href="#package">প্যাকেজ</a><a href="#ayojon">কী কী দিচ্ছি</a><a href="#din">পাঁচ দিনের আয়োজন</a><a href="#nimontron">নিমন্ত্রণ</a><a href="#katha">যোগাযোগ</a></nav>
+  <button class="btn gold sm" data-plan>হল সাজান</button>
+</header>
+
+<main id="top">
+<section class="stage" id="stage" aria-label="লাইভ 3D বিয়ের হল">
+  <div class="view" id="view"><canvas id="hall" aria-label="আপনার সাজানো বিয়ের হলের 3D দৃশ্য"></canvas></div>
+  <a class="place" id="place" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span></span></a>
+
+  <div class="hero">
+    <div class="htxt">
+      <h1>আপনার বিয়ের হল, নিজে সাজিয়ে দেখুন</h1>
+      <p>অতিথি বাড়ান, মণ্ডপ বদলান, টেবিল সরান। কী কী পাচ্ছেন আর কত খরচ, সব চোখের সামনে।</p>
+    </div>
+    <div class="quick">
+      <div class="qrow"><label for="qg">অতিথি</label><output id="qgo" for="qg"></output></div>
+      <input type="range" id="qg" class="rng">
+      <div class="seg" role="group" aria-label="হলের সাজ"><button type="button" data-mode="asor">বিয়ের আসর</button><button type="button" data-mode="bhoj">ভোজের টেবিল</button></div>
+      <button class="btn gold" data-plan>পুরো হল সাজানো শুরু করুন</button>
+    </div>
+  </div>
+
+  <div class="tools" id="tools">
+    <div class="seg" role="group" aria-label="হলের সাজ"><button type="button" data-mode="asor">আসর</button><button type="button" data-mode="bhoj">ভোজ</button></div>
+    <div class="seg" role="group" aria-label="সময়"><button type="button" data-time="godhuli">গোধূলি</button><button type="button" data-time="raat">রাত</button></div>
+    <div class="seg views" role="group" aria-label="কোথা থেকে দেখবেন"><button type="button" data-view="all">পুরো হল</button><button type="button" data-view="aisle">দরজা</button><button type="button" data-view="mandap">মণ্ডপ</button><button type="button" data-view="table">টেবিল</button><button type="button" data-view="top">ওপর</button></div>
+    <div class="seg"><button type="button" id="ppl" aria-pressed="true">অতিথি দেখান</button><button type="button" id="mv" aria-pressed="false" hidden>টেবিল সরান</button><button type="button" id="rst" hidden>আগের মতো</button></div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="হল সাজানোর প্যানেল">
+    <div class="phead"><h2>হল সাজান</h2><button type="button" class="x" id="closeplan">ওয়েবসাইটে ফিরুন</button></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <form class="groups" id="groups"></form>
+    <div class="total">
+      <div class="sum"><span>আনুমানিক মোট</span><b id="tot"></b><small id="per"></small></div>
+      <div class="tb"><button type="button" class="btn line" id="listbtn">কী কী পাচ্ছেন</button><button type="button" class="btn gold" id="showbtn">পরিবারকে দেখান</button></div>
+    </div>
+  </aside>
+  <div class="toast" id="toast" role="status"></div>
+
+  <div class="story" id="story" hidden>
+    <div class="bars" id="bars"></div>
+    <button type="button" class="tapz l" id="sprev" aria-label="আগেরটা"></button><button type="button" class="tapz r" id="snext" aria-label="পরেরটা"></button>
+    <div class="cap" id="cap" aria-live="polite"></div>
+    <div class="sctl"><button type="button" class="btn line sm" id="spause">থামান</button><button type="button" class="btn line sm" id="sclose">বন্ধ করুন</button></div>
+  </div>
+</section>
+
+<section class="band white" id="package">
+  <div class="in">
+    <h2>তিনটে তৈরি প্যাকেজ, বাকিটা আপনার হাতে</h2>
+    <p class="lead">একটা বেছে 3D-তে খুলুন। তারপর যেটা ইচ্ছে বদলান, দামও সঙ্গে সঙ্গে বদলাবে।</p>
+    <div class="packs" id="packs"></div>
+  </div>
+</section>
+
+<section class="band sind" id="ayojon">
+  <div class="in">
+    <h2>কী কী দিচ্ছি, একবার ঘুরে দেখুন</h2>
+    <p class="lead">সব ছবি সরাসরি 3D হল থেকে তোলা। যেটায় চাপবেন, হলের সেই জায়গায় পৌঁছে যাবেন।</p>
+    <div class="gbtn"><button type="button" class="btn line sm" data-gal="-1">আগেরটা</button><button type="button" class="btn line sm" data-gal="1">পরেরটা</button></div>
+  </div>
+  <div class="gal" id="gal" tabindex="0" aria-label="আয়োজনের ছবি"></div>
+</section>
+
+<section class="band ganda" id="din">
+  <div class="in"><h2>বিয়ে তো একদিনের নয়</h2><p class="lead">আইবুড়ো ভাত থেকে বৌভাত, প্রতিটা দিনের আয়োজন একসঙ্গে সামলাই।</p></div>
+  <div class="march" id="march" aria-hidden="true"></div>
+  <div class="in"><ol class="days" id="days"></ol></div>
+</section>
+
+<section class="band night" id="nimontron">
+  <div class="in two">
+    <div><h2>নিমন্ত্রণও যাবে এক লিংকে</h2><p class="lead">3D পপ-আপ বই বা রাজবাড়ির দরজা খুলে ঢোকা নিমন্ত্রণ ওয়েবসাইট। সঙ্গে তারিখ, ভেন্যু, ম্যাপ, গান আর RSVP।</p><a class="btn gold" id="lcat" target="_blank" rel="noopener">১১টা স্টাইলের ক্যাটালগ</a></div>
+    <div class="invs"><a id="lraj" target="_blank" rel="noopener"><b>রাজবাড়ির দরজা</b><span>দরজায় টোকা দিয়ে ঢুকুন, ঘরে ঘরে অনুষ্ঠান</span></a><a id="lpop" target="_blank" rel="noopener"><b>পপ-আপ বই</b><span>পাতা ওল্টালেই উঠে দাঁড়ায় মণ্ডপ আর বর-কনে</span></a></div>
+  </div>
+</section>
+
+<section class="band white" id="katha">
+  <div class="in two">
+    <form id="enq" class="enq">
+      <h2>আপনার সাজানো হলটা আমাদের পাঠান</h2>
+      <p class="lead">নাম আর ফোন দিন। হলের পুরো তালিকা মেসেজে নিজে থেকেই জুড়ে যাবে।</p>
+      <label for="en">আপনার নাম<input id="en" name="n" required autocomplete="name"></label>
+      <label for="ep">ফোন নম্বর<input id="ep" name="p" required inputmode="tel" autocomplete="tel"></label>
+      <label for="em">আর কিছু বলতে চান?<textarea id="em" name="m" rows="3"></textarea></label>
+      <div class="ebtn"><button class="btn red" type="submit">মেসেজ তৈরি করুন</button><a class="btn wa" id="wa" hidden target="_blank" rel="noopener">WhatsApp-এ পাঠান</a></div>
+      <p class="done" id="done" hidden></p>
+    </form>
+    <div class="mine"><div class="shot" id="mshot"></div><div class="mrow"><h3>আপনার হল</h3><b id="mtot"></b></div><ul id="mlist"></ul><button class="btn line dark" type="button" data-plan>আবার বদলান</button></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot"><span class="logo">অনুষ্ঠান</span><p>দাম আনুমানিক। তারিখ, ভেন্যু আর অতিথি দেখে চূড়ান্ত দাম জানানো হয়।</p><p id="fcon"></p></footer>
+
+<dialog id="list" class="list" aria-labelledby="lh"><div class="lin"><div class="phead"><h2 id="lh">কী কী পাচ্ছেন</h2><button type="button" class="x" id="lclose">বন্ধ করুন</button></div><div id="lbody"></div><div class="lbtn"><button type="button" class="btn red" id="copylink">লিংক কপি করুন</button><button type="button" class="btn line dark" id="toenq">আমাদের পাঠান</button></div><p class="done" id="ldone" hidden></p></div></dialog>
+<div class="boot" id="boot"><p>হল সাজানো হচ্ছে…</p></div>
+</body>
+</html>
