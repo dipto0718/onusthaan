@@ -1,0 +1,15 @@
+node_modules/
+
+# made by "npm run build"
+website/dist/
+website/.preview/
+
+# rendered reels (about 400 MB, made by reels/render.mjs)
+reels/out/
+
+# private or machine-only
+.env*
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db

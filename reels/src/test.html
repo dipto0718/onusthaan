@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Galada&family=Noto+Serif+Bengali:wght@600;800&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>body{background:#7a0b14}</style></head><body>
+<div id="stage" style="background:radial-gradient(#b3121c,#4d0610)">
+  <div id="cp" style="position:absolute;left:30px;top:40px;width:520px;height:604px"></div>
+  <div id="cp2" style="position:absolute;left:540px;top:40px;width:520px;height:604px"></div>
+  <div id="cp3" style="position:absolute;left:30px;top:660px;width:520px;height:604px"></div>
+  <div id="cp4" style="position:absolute;left:540px;top:660px;width:520px;height:604px"></div>
+  <div id="bf" style="position:absolute;left:60px;top:1300px;width:230px;height:200px"></div>
+  <div id="md" style="position:absolute;left:300px;top:1290px;width:300px;height:300px"></div>
+  <div id="ch" style="position:absolute;left:600px;top:1100px;transform:scale(.6);transform-origin:0 0"></div>
+  <div id="br" style="position:absolute;left:0;top:1620px;transform:scale(.5);transform-origin:0 0"></div>
+  <div id="dy" style="position:absolute;left:920px;top:1700px"></div>
+</div>
+<script src="engine.js"></script><script src="art.js"></script>
+<script>
+const a=ART.couple({outfit:'wedding'}); cp.appendChild(a.el); a.update(0,{leaves:1});
+const b=ART.couple({outfit:'wedding'}); cp2.appendChild(b.el); b.update(0,{leaves:0});
+const c=ART.couple({outfit:'casual'}); cp3.appendChild(c.el); c.update(0,{});
+const d=ART.couple({outfit:'holud'}); cp4.appendChild(d.el); d.update(0,{});
+const f=ART.butterfly(); bf.appendChild(f.el); f.flap(0);
+md.innerHTML=ART.mandala({color:'#f3c76a'});
+ch.innerHTML=ART.chandelier(); br.innerHTML=ART.bridge(); dy.innerHTML=ART.diya();
+document.fonts.ready.then(()=>window.__ready=true);
+</script></body></html>
