@@ -2,7 +2,7 @@
 
 A Bengali-first wedding planner.
 
-**[Open the website preview](https://claude.ai/artifact/Emr1TjJW1AAkg3AHXJJWyB)** | [Invitation catalogue](https://claude.ai/artifact/HzSLQsWtFzAx7Q37zFHaGi)
+**[Open the website: dipto0718.github.io/onusthaan](https://dipto0718.github.io/onusthaan/)** | [Invitation catalogue](https://claude.ai/artifact/HzSLQsWtFzAx7Q37zFHaGi)
 
 | Folder | What it is |
 |---|---|
